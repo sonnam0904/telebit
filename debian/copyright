@@ -6,11 +6,19 @@ Comment: The upstream git tree carries material that has no business in a
  Debian source package, so the tarball is repacked (+ds) with it removed:
  .
   * dict/ — two word lists used only by scripts/dict-roundtrip/run.sh, a
-    regression harness that is not part of the build-time test suite. One of
-    them (dict/vietnamese) is derived from hunspell-vi and is therefore GPL-2,
-    the other from wamerican; both are already in Debian as hunspell-vi and
-    wamerican, so shipping copies inside an MIT source package would add a
-    licence to review for no benefit.
+    regression harness that is not part of the build-time test suite.
+    dict/vietnamese is derived from hunspell-vi (GPL-2) and
+    dict/american-english comes from wamerican (SCOWL, under the SCOWL
+    licence). Both are already in Debian as hunspell-vi and wamerican, so
+    shipping copies inside an MIT source package would add licences to review
+    for no benefit.
+  * scripts/dict-roundtrip/baseline/ — english.tsv and vietnamese.tsv, the
+    harness's recorded results. They are not upstream-authored data: each
+    line is a word taken from the lists above (english.tsv from
+    wamerican/SCOWL, vietnamese.tsv from hunspell-vi) together with the
+    engine's output for it, so they carry the licences of those lists rather
+    than MIT. Without dict/ the harness cannot run and nothing else reads
+    them, so they are excluded along with it.
   * node_modules/, site/, .venv/ — build products and vendored dependencies of
     the documentation site, not of the software.
   * docs/dev/debian-submission.md — the maintainer's own notes on this
@@ -18,6 +26,7 @@ Comment: The upstream git tree carries material that has no business in a
     describes the process, not the software.
 Files-Excluded:
  dict/*
+ scripts/dict-roundtrip/baseline/*
  node_modules/*
  site/*
  .venv/*

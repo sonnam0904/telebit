@@ -18,13 +18,21 @@ not the root conversion-engine suite. Upstream CI runs both.
 The tarball is repacked
 -----------------------
 
-debian/copyright carries Files-Excluded for dict/, node_modules/, site/ and
-.venv/, and debian/watch adds repacksuffix=+ds. dict/ is the interesting one:
-it holds two word lists used by scripts/dict-roundtrip/run.sh, a regression
-harness that is not part of the build-time tests. dict/vietnamese is derived
-from hunspell-vi and is GPL-2 — free, but it would put a second licence into
-an otherwise MIT source package to review, for data that is already in the
-archive as hunspell-vi and wamerican. Nothing in the build reads it.
+debian/copyright carries Files-Excluded for dict/, scripts/dict-roundtrip/baseline/,
+node_modules/, site/ and .venv/, and debian/watch adds repacksuffix=+ds.
+dict/ is the interesting one: it holds two word lists used by
+scripts/dict-roundtrip/run.sh, a regression harness that is not part of the
+build-time tests. dict/vietnamese is derived from hunspell-vi (GPL-2) and
+dict/american-english from wamerican (SCOWL) — free, but they would put more
+licences into an otherwise MIT source package to review, for data that is
+already in the archive as hunspell-vi and wamerican. Nothing in the build
+reads it.
+
+scripts/dict-roundtrip/baseline/{english,vietnamese}.tsv go with it: they are
+the harness's recorded results, one word from those lists per line, so they
+are derived from wamerican/SCOWL and hunspell-vi respectively and are not MIT.
+Without dict/ the harness cannot run, so they serve no purpose in the Debian
+source and are excluded rather than relicensed in debian/copyright.
 
 If a future version wires that harness into the build, the exclusion has to be
 revisited rather than worked around.
